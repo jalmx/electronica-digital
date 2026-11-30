@@ -39,6 +39,7 @@ Tenemos la siguiente arquitectura, y se debe desarrollar el circuito de control 
 Se requiere diseñar un sistema digital de seguridad para una habitación, almacén o área restringida.
 
 El sistema contará con los siguientes sensores:
+
 - Sensor PIR: detecta movimiento de personas dentro del área protegida.
 - Sensor de obstáculo: detecta la presencia de un objeto o una persona en una zona específica de acceso.
 - Sensor de luz: detecta si existe iluminación suficiente en el lugar.
