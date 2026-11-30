@@ -1029,6 +1029,48 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#descripcion-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      Descripción del sistema
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definicion-de-las-entradas-y-salidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Definición de las entradas y salidas
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Definición de las entradas y salidas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#entradas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Entradas:
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#salidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Salidas:
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#filosofia-de-operacion" class="md-nav__link">
     <span class="md-ellipsis">
       Filosofía de operación
@@ -1122,6 +1164,48 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#descripcion-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      Descripción del sistema
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definicion-de-las-entradas-y-salidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Definición de las entradas y salidas
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Definición de las entradas y salidas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#entradas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Entradas:
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#salidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Salidas:
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#filosofia-de-operacion" class="md-nav__link">
     <span class="md-ellipsis">
       Filosofía de operación
@@ -1165,7 +1249,8 @@
 <p><img alt="banner" src="../../assets/banner_class_85.png" /></p>
 <h1 id="practica-8-sistema-de-alarma-equipo">Práctica 8 - Sistema de alarma [Equipo]</h1>
 <h2 id="objetivo">Objetivo</h2>
-<p>Aplicar los conocimientos de sistemas digitales de control a un sistema de seguridad básico.</p>
+<p>Diseñar e implementar un sistema digital de seguridad que utilice sensores de presencia, detección de obstáculos y nivel de iluminación para identificar condiciones normales y posibles situaciones de intrusión.
+Además, comprenderá la importancia del sensor PIR en los sistemas de seguridad, identificando cómo la detección de movimiento permite activar una respuesta automática ante la presencia de personas en un área protegida.</p>
 <h2 id="material">Material</h2>
 <table>
 <thead>
@@ -1229,20 +1314,133 @@
 </tbody>
 </table>
 <h2 id="desarrollo">Desarrollo</h2>
-<h3 id="filosofia-de-operacion">Filosofía de operación</h3>
+<h3 id="descripcion-del-sistema">Descripción del sistema</h3>
 <p>Tenemos la siguiente arquitectura, y se debe desarrollar el circuito de control para lograrlo:</p>
 <p><img alt="arq" src="../../assets/arquitectura_alarma.png" /></p>
-<p>Las condiciones para que se activen los actuadores con base a los sensores son:</p>
+<p>Se requiere diseñar un sistema digital de seguridad para una habitación, almacén o área restringida.</p>
+<p>El sistema contará con los siguientes sensores:
+- Sensor PIR: detecta movimiento de personas dentro del área protegida.
+- Sensor de obstáculo: detecta la presencia de un objeto o una persona en una zona específica de acceso.
+- Sensor de luz: detecta si existe iluminación suficiente en el lugar.
+El sistema deberá controlar los siguientes actuadores:
+- Buzzer: emite una señal sonora cuando se detecta una condición de alarma.
+- Lámpara: proporciona iluminación automática cuando se detecta movimiento en condiciones de poca luz o cuando se presenta una intrusión.
+- LED OK: indica que el sistema se encuentra en condiciones normales de operación.
+Para el diseño lógico, se considerará que todos los sensores entregan señales digitales.</p>
+<h3 id="definicion-de-las-entradas-y-salidas">Definición de las entradas y salidas</h3>
+<h4 id="entradas">Entradas:</h4>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Descripción</th>
+<th>Estado lógico 1</th>
+<th>Estado lógico 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>Sensor PIR</td>
+<td>Detecta movimiento</td>
+<td>No detecta movimiento</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Sensor de obstáculo</td>
+<td>Detecta obstáculo</td>
+<td>No detecta obstáculo</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Sensor de luz</td>
+<td>Hay luz suficiente</td>
+<td>No hay luz suficiente</td>
+</tr>
+</tbody>
+</table>
+<h4 id="salidas">Salidas:</h4>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Descripción</th>
+<th>Estado lógico 1</th>
+<th>Estado lógico 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B</td>
+<td>Buzzer</td>
+<td>Activado</td>
+<td>Apagado</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Lámpara</td>
+<td>Encendida</td>
+<td>Apagada</td>
+</tr>
+<tr>
+<td>OK</td>
+<td>LED de estado</td>
+<td>Sistema normal</td>
+<td>Alarma o condición anormal</td>
+</tr>
+</tbody>
+</table>
+<h3 id="filosofia-de-operacion">Filosofía de operación</h3>
+<p>El sistema deberá cumplir con las siguientes condiciones:</p>
 <ol>
-<li>Si existe presencia, hay un obstáculo y no hay luz, se debe activar el buzzer, el cual indica que hay una presencia en el lugar. Y apagara el led de OK, encender la lámpara.</li>
-<li>Si no hay luz, ni obstáculo y si hay presencia, se debe encender la lámpara, y estar el led OK encendido, el buzzer apagado</li>
-<li>Si hay obstáculo, no hay luz y ni presencia, se activa el buzzer, se apaga el led OK, y la lámpara se enciende.</li>
-<li>Hay luz, la lámpara se debe estar apagada. El resto de sensores no importan.</li>
-<li>Si no hay presencia, ni obstáculo, el led de OK debe estar encendido</li>
-<li>Si no hay presencia, ni obstáculo, el buzzer debe estar apagado.</li>
-<li>Si hay obstáculo, se debe activar el buzzer</li>
-<li>Si no hay obstáculo, se debe encender el led de OK</li>
+<li>Detección de movimiento en condiciones normales<ul>
+<li>Cuando el sensor PIR detecte movimiento y no exista una condición de intrusión, el sistema deberá encender la lámpara únicamente si el sensor de luz indica que el lugar está oscuro.</li>
+<li>El buzzer deberá permanecer apagado y el LED OK deberá estar encendido.</li>
+</ul>
+</li>
+<li>Detección de movimiento en un área protegida<ul>
+<li>Cuando el sensor PIR detecte movimiento y el sensor de obstáculo indique que existe una condición de intrusión, el sistema deberá activar el buzzer, apagar el LED OK y encender la lámpara.</li>
+</ul>
+</li>
+<li>Detección de obstáculo sin movimiento<ul>
+<li>Cuando el sensor de obstáculo detecte una condición anormal, aunque el sensor PIR no detecte movimiento, el sistema deberá activar el buzzer, apagar el LED OK y encender la lámpara.</li>
+</ul>
+</li>
+<li>Condición de iluminación suficiente<ul>
+<li>Cuando el sensor de luz indique que existe iluminación suficiente, la lámpara deberá permanecer apagada, independientemente del estado del sensor PIR.</li>
+<li>Sin embargo, si existe una condición de intrusión detectada por los sensores PIR y de obstáculo, el buzzer deberá activarse y el LED OK deberá apagarse.</li>
+</ul>
+</li>
+<li>Sistema en estado normal<ul>
+<li>Cuando no exista movimiento y el sensor de obstáculo no detecte ninguna condición anormal, el LED OK deberá permanecer encendido y el buzzer apagado.</li>
+</ul>
+</li>
+<li>Detección de movimiento sin obstáculo<ul>
+<li>Cuando el sensor PIR detecte movimiento, pero el sensor de obstáculo no detecte ninguna condición anormal, el sistema deberá interpretar esta situación como una presencia normal.</li>
+<li>El buzzer permanecerá apagado y el LED OK encendido. La lámpara se encenderá únicamente si no hay luz suficiente.</li>
+</ul>
+</li>
+<li>Detección de obstáculo<ul>
+<li>Siempre que el sensor de obstáculo detecte una condición anormal, el buzzer deberá activarse y el LED OK apagarse, independientemente del estado del sensor PIR.</li>
+</ul>
+</li>
+<li>Ausencia de movimiento y obstáculo<ul>
+<li>Cuando el sensor PIR no detecte movimiento y el sensor de obstáculo no detecte ninguna condición anormal, el sistema deberá permanecer en estado normal.</li>
+<li>El buzzer deberá estar apagado y el LED OK encendido.</li>
+</ul>
+</li>
 </ol>
+<!-- Las condiciones para que se activen los actuadores con base a los sensores son:
+
+1. Si existe presencia, hay un obstáculo y no hay luz, se debe activar el buzzer, el cual indica que hay una presencia en el lugar. Y apagara el led de OK, encender la lámpara.
+2. Si no hay luz, ni obstáculo y si hay presencia, se debe encender la lámpara, y estar el led OK encendido, el buzzer apagado
+3. Si hay obstáculo, no hay luz y ni presencia, se activa el buzzer, se apaga el led OK, y la lámpara se enciende.
+4. Hay luz, la lámpara se debe estar apagada. El resto de sensores no importan.
+5. Si no hay presencia, ni obstáculo, el led de OK debe estar encendido
+6. Si no hay presencia, ni obstáculo, el buzzer debe estar apagado.
+7. Si hay obstáculo, se debe activar el buzzer
+8.  Si no hay obstáculo, se debe encender el led de OK -->
+
 <h2 id="diseno">Diseño</h2>
 <p>Con base a la información anterior, desarrollar el circuito, haciendo uso de la técnica de Algebra o Mapa de Karnaugh. Obtén la tabla de verdad y realiza los pasos necesarios para generar tu circuito de control digital e implementalo.</p>
 <table>
@@ -1323,6 +1521,49 @@
 </tr>
 </tbody>
 </table>
+<!-- | PIR | Obstáculo | Luz | Buzzer/LED | Lámpara | LED |
+-----|:---:|:---------:|:---:|------------|---------|-----|----
+     |  0  |     0     |  0  | 0          | 1       | 1   |
+     |  0  |     0     |  1  | 0          | 0       | 1   |
+     |  0  |     1     |  0  | 1          | 1       | 0   |
+     |  0  |     1     |  1  | 1          | 0       | 0   |
+     |  1  |     0     |  0  | 0          | 1       | 1   |
+     |  1  |     0     |  1  | 0          | 0       | 1   |
+     |  1  |     1     |  0  | 1          | 1       | 0   |
+     |  1  |     1     |  1  | 1          | 0       | 0   | -->
+
+<!-- ### Variables de entrada y salida
+
+| Variable | Descripción                                |
+|----------|--------------------------------------------|
+| P        | Sensor PIR: 1 = detecta movimiento         |
+| O        | Sensor de obstáculo: 1 = detecta obstáculo |
+| L        | Sensor de luz: 1 = hay luz suficiente      |
+| B        | Buzzer: 1 = activado                       |
+| A        | Lámpara: 1 = encendida                     |
+| OK       | LED de estado: 1 = sistema normal          |
+
+
+
+### Tabla de verdad completa
+
+|   P   |   O   |   L   | B | A | OK |
+|:-----:|:-----:|:-----:|:-:|:-:|:--:|
+| **0** | **0** | **0** | 0 | 0 | 1  |
+| **0** | **0** | **1** | 0 | 0 | 1  |
+| **0** | **1** | **0** | 1 | 1 | 0  |
+| **0** | **1** | **1** | 1 | 1 | 0  |
+| **1** | **0** | **0** | 0 | 1 | 1  |
+| **1** | **0** | **1** | 0 | 0 | 1  |
+| **1** | **1** | **0** | 1 | 1 | 0  |
+| **1** | **1** | **1** | 1 | 1 | 0  |
+
+### Interpretación de algunos casos
+
+- P=0, O=0, L=0: no hay movimiento ni obstáculo, pero está oscuro. El sistema permanece normal y la lámpara apagada.
+- P=1, O=0, L=0: se detecta movimiento y está oscuro. La lámpara se enciende, pero no suena la alarma.
+- P=1, O=0, L=1: se detecta movimiento, pero hay luz suficiente. La lámpara permanece apagada.
+- P=0, O=1, L=1: se detecta un obstáculo. Se activa el buzzer, se enciende la lámpara y se apaga el LED OK, aunque haya luz suficiente. -->
 
 
 
